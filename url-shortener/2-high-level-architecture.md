@@ -1,4 +1,4 @@
-# High Level Architecture
+# 2. High Level Architecture
 
 The proposed solution follows a serverless, horizontal scalable application architecture using Java 21 and Spring boot.
 

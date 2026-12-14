@@ -3,7 +3,7 @@ import { request } from '../helpers';
 
 jest.mock('../helpers');
 
-describe.skip('getData Tests', () => {
+describe('getData Tests', () => {
   const safelyCallApi = async () => {
     try {
       return await getData();
@@ -11,6 +11,10 @@ describe.skip('getData Tests', () => {
       return null;
     }
   };
+
+  beforeEach(() => {
+    jest.resetAllMocks();
+  });
 
   it('Should fail if initial api call is failed', () => {
     request.mockRejectedValueOnce('An error occurred');
@@ -43,8 +47,8 @@ describe.skip('getData Tests', () => {
     request.mockResolvedValueOnce({ id: 'ftype', price: '£36,000' });
     request.mockRejectedValueOnce('An error occurred');
 
-    expect(safelyCallApi()).resolves.toEqual([
-      { apiUrl: '/api/vehicle_ftype.json', id: 'ftype', price: '£36,000' }
+    return expect(safelyCallApi()).resolves.toEqual([
+      { apiUrl: '/api/vehicle_ftype.json', id: 'ftype', price: '£36,000' },
     ]);
   });
 
@@ -55,7 +59,7 @@ describe.skip('getData Tests', () => {
     request.mockResolvedValueOnce({ id: 'xj', price: '£40,000' });
 
     return expect(safelyCallApi()).resolves.toEqual([
-      { apiUrl: '/api/xj.json', id: 'xj', price: '£40,000' }
+      { apiUrl: '/api/xj.json', id: 'xj', price: '£40,000' },
     ]);
   });
 });

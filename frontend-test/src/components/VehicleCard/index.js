@@ -1,11 +1,13 @@
 import React from 'react';
 import './style.scss';
+import formatVehicleName from '../../utils/formatVehicleName';
 
 const getImageUrl = (media, ratio) => (media.find((item) => item.url.includes(ratio)) || {}).url;
 
 const VehicleCard = ({ vehicle }) => {
   const squareImage = getImageUrl(vehicle.media, '1x1');
   const wideImage = getImageUrl(vehicle.media, '16x9');
+  const name = formatVehicleName(vehicle.id);
   return (
     <article className="vehicle-card">
       <picture className="vehicle-card__media">
@@ -13,12 +15,12 @@ const VehicleCard = ({ vehicle }) => {
         <img
           className="vehicle-card__image"
           src={squareImage}
-          alt={vehicle.id}
+          alt={`Jaguar ${name}`}
           loading="lazy"
         />
       </picture>
       <div className="vehicle-card__content">
-        <h2 className="vehicle-card__title">{vehicle.id}</h2>
+        <h2 className="vehicle-card__title">{name}</h2>
         <p className="vehicle-card__price">
           From
           {vehicle.price}

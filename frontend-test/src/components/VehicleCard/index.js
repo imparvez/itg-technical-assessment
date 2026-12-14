@@ -2,7 +2,10 @@ import React from 'react';
 import './style.scss';
 import formatVehicleName from '../../utils/formatVehicleName';
 
-const getImageUrl = (media, ratio) => (media.find((item) => item.url.includes(ratio)) || {}).url;
+const getImageUrl = (media, ratio) => {
+  const image = media.find((item) => item.url.includes(ratio));
+  return image ? image.url : undefined;
+};
 
 const VehicleCard = ({ vehicle }) => {
   const squareImage = getImageUrl(vehicle.media, '1x1');
@@ -21,10 +24,7 @@ const VehicleCard = ({ vehicle }) => {
       </picture>
       <div className="vehicle-card__content">
         <h2 className="vehicle-card__title">{name}</h2>
-        <p className="vehicle-card__price">
-          From
-          {vehicle.price}
-        </p>
+        <p className="vehicle-card__price">{`From ${vehicle.price}`}</p>
         <p className="vehicle-card__description">{vehicle.description}</p>
       </div>
     </article>

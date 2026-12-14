@@ -1,6 +1,8 @@
 ## Getting started
 - Requires Node 16 (`nvm use`). Webpack 4 fails on Node 17+.
 - npm install / npm start / npm test / npm run lint / npm run build
+- .npmrc sets legacy-peer-deps=true. stylelint-config-airbnb declares an outdated peer dependency (Stylelint 8), which npm 7+ treats as an error.
+- package-lock.json was upgraded to the npm 8 format.
 
 ## Approach and decisions
 - **API:** detail requests run in parallel with `Promise.allSettled`,
@@ -13,13 +15,25 @@
 - **Accessibility:** `<main>`, hidden `<h1>`, `<article>` per card,
   live regions for loading/error, meaningful alt text.
 - **Vehicle name:** derived from `id` (e.g. `fpace` → `F-PACE`), as the API has no name field.
+-  Column dividers are on .vehicle-list__item, not the card. The list owns the layout, and the li elements are siblings, so :nth-child works. They're reset per breakpoint (every 2nd on tablet, every 4th on desktop).
+- Heading alignment: align-content: start on the card stops spare row height from being shared out across the image and content rows.
+- Interactions: a staggered fade-in using the --index custom property, and a subtle image zoom on hover. Both respect prefers-reduced-motion, and the hover only applies on (hover: hover) devices.
+- Breakpoints: src/constants/breakpoints.js holds the value used in <picture>, kept in sync with _variables.scss. The comment in both files explains why.
+- Empty state: a message is shown when no vehicles are available.
+
+## Tooling / config
+- .stylelintrc: order/properties-order and order/properties-alphabetical-order contradicted each other for width/height. I merged them into one rule (width, height first, then alphabetical with bottomAlphabetical).
+- I renamed the deprecated declaration-property-value-blacklist to -disallowed-list in the project config, keeping airbnb's border: none restriction.
 
 ## Testing
 - Enabled the existing API and VehicleList tests, fixed a missing `return`
   that let one test pass incorrectly, and reset mocks between tests.
 - Added tests for `request()`, `formatVehicleName` and card rendering.
+- Added VehicleCard tests (heading, image sources and alt text) and an empty-state test for VehicleList.
 
 ## Trade-offs and next steps
 - Node 16 instead of upgrading Webpack, to keep the change scope small.
 - With more time: upgrade to Webpack 5 / Vite, add a details modal,
   and add end-to-end tests.
+- The breakpoint is defined in two places, JS and SCSS. With CSS Modules or a build step it could live in one place.
+- Images have no width/height attributes. CSS aspect-ratio prevents layout shift, but adding them would help browsers on first paint.

@@ -1,7 +1,7 @@
 @import "../../styles/variables";
 
 .vehicle-card {
-  align-items: center;
+  align-items: stretch; // mobile: image fills the full row height
   border-bottom: 1px solid $color-border;
   display: grid;
   gap: $spacing;
@@ -19,26 +19,38 @@
 
   &__media {
     display: block;
-    overflow: hidden; // clip the image zoom on hover
+    position: relative;
+  }
+
+  // Dark overlay shown on hover (see designs/tablet.png)
+  &__media::after {
+    background-color: $color-overlay;
+    content: "";
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity $transition-duration ease-out;
+    }
   }
 
   &__image {
     width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1; // mobile: square
+    height: 100%;
+    aspect-ratio: 1 / 1; // mobile: at least square, grows with the row
     display: block;
     object-fit: cover; // fill the box, crop instead of stretch
 
-    @media (prefers-reduced-motion: no-preference) {
-      transition: transform $transition-duration ease-out;
-    }
-
     @media (min-width: $breakpoint-tablet) {
+      height: auto;
       aspect-ratio: 16 / 9; // tablet & desktop: wide
     }
   }
 
   &__content {
+    align-self: center;
     padding: $spacing $spacing $spacing 0;
 
     @media (min-width: $breakpoint-tablet) {
@@ -77,11 +89,11 @@
     margin: 0;
   }
 
-  // Subtle zoom only on devices with a real hover
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  // Overlay only on devices with a real hover
+  @media (hover: hover) {
 
-    &:hover &__image {
-      transform: scale(1.03);
+    &:hover &__media::after {
+      opacity: 1;
     }
   }
 }

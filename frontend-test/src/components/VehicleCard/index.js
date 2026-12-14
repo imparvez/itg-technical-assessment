@@ -1,6 +1,7 @@
 import React from 'react';
 import './style.scss';
 import formatVehicleName from '../../utils/formatVehicleName';
+import { MEDIA_TABLET_UP } from '../../constants/breakpoints';
 
 const getImageUrl = (media, ratio) => {
   const image = media.find((item) => item.url.includes(ratio));
@@ -14,7 +15,7 @@ const VehicleCard = ({ vehicle }) => {
   return (
     <article className="vehicle-card">
       <picture className="vehicle-card__media">
-        <source media="(min-width: 768px)" srcSet={wideImage} />
+        <source media={MEDIA_TABLET_UP} srcSet={wideImage} />
         <img
           className="vehicle-card__image"
           src={squareImage}

@@ -1,9 +1,5 @@
 @import "../../styles/variables";
 
-.VehicleList {
-  width: 100%;
-}
-
 .vehicle-list {
   list-style: none;
   margin: 0;
@@ -16,5 +12,48 @@
 
   @media (min-width: $breakpoint-desktop) {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  &__item {
+    // Column dividers: every item except the last in each row
+    @media (min-width: $breakpoint-tablet) {
+      border-right: 1px solid $color-border;
+    }
+
+    // Staggered fade-in; --index is set inline per item
+    @media (prefers-reduced-motion: no-preference) {
+      animation: vehicle-list-fade-in $fade-in-duration ease-out both;
+      animation-delay: calc(var(--index, 0) * #{$fade-in-stagger});
+    }
+  }
+
+  // Last item in a row: every 2nd on tablet, every 4th on desktop
+  &__item:nth-child(2n) {
+    @media (min-width: $breakpoint-tablet) {
+      border-right: 0;
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+      border-right: 1px solid $color-border;
+    }
+  }
+
+  &__item:nth-child(4n) {
+    @media (min-width: $breakpoint-desktop) {
+      border-right: 0;
+    }
+  }
+}
+
+@keyframes vehicle-list-fade-in {
+
+  from {
+    opacity: 0;
+    transform: translateY(.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

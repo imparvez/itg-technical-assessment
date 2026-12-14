@@ -1,3 +1,4 @@
+// Keep breakpoints in sync with src/constants/breakpoints.js
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 
@@ -6,3 +7,7 @@ $color-muted: #5a5a5a;
 $color-border: #e5e5e5;
 
 $spacing: 1rem;
+
+$transition-duration: 300ms;
+$fade-in-duration: 500ms;
+$fade-in-stagger: 100ms;

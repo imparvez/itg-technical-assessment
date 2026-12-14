@@ -3,11 +3,24 @@ import { render } from '@testing-library/react';
 import VehicleList from '..';
 import useData from '../useData';
 
+const mockVehicles = [
+  {
+    id: 'fpace',
+    apiUrl: '/api/vehicle_fpace.json',
+    price: '£40,000',
+    description: "Jaguar's luxury performance SUV.",
+    media: [
+      { name: 'vehicle', url: '/images/16x9/fpace_k17.jpg' },
+      { name: 'vehicle', url: '/images/1x1/fpace_k17.jpg' },
+    ],
+  },
+];
+
 jest.mock('../useData');
 
 describe('<VehicleList /> Tests', () => {
   it('Should show loading state if it not falsy', () => {
-    useData.mockReturnValue([true, 'An error occurred', 'results']);
+    useData.mockReturnValue([true, 'An error occurred', mockVehicles]);
     const { queryByTestId } = render(<VehicleList />);
 
     expect(queryByTestId('loading')).not.toBeNull();
@@ -16,7 +29,7 @@ describe('<VehicleList /> Tests', () => {
   });
 
   it('Should show error if it is not falsy and loading is finished', () => {
-    useData.mockReturnValue([false, 'An error occurred', 'results']);
+    useData.mockReturnValue([false, 'An error occurred', mockVehicles]);
     const { queryByTestId } = render(<VehicleList />);
 
     expect(queryByTestId('loading')).toBeNull();
@@ -25,11 +38,20 @@ describe('<VehicleList /> Tests', () => {
   });
 
   it('Should show results if loading successfully finished', () => {
-    useData.mockReturnValue([false, false, 'results']);
+    useData.mockReturnValue([false, false, mockVehicles]);
     const { queryByTestId } = render(<VehicleList />);
 
     expect(queryByTestId('loading')).toBeNull();
     expect(queryByTestId('error')).toBeNull();
     expect(queryByTestId('results')).not.toBeNull();
+  });
+
+  it('Should render a card for each vehicle', () => {
+    useData.mockReturnValue([false, null, mockVehicles]);
+    const { getByText, getByAltText } = render(<VehicleList />);
+
+    expect(getByText('F-PACE')).toBeTruthy();
+    expect(getByText('From £40,000')).toBeTruthy();
+    expect(getByAltText('Jaguar F-PACE')).toBeTruthy();
   });
 });

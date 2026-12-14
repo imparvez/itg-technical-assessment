@@ -8,11 +8,11 @@
   grid-template-columns: 6rem 1fr; // mobile: image left, text right
 
   @media (min-width: $breakpoint-tablet) {
+    height: 100%;
     align-items: start;
     border-bottom: 0;
     gap: 0;
     grid-template-columns: 1fr; // tablet+: image on top
-    height: 100%;
     text-align: center;
   }
 
@@ -21,11 +21,11 @@
   }
 
   &__image {
+    width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1; // mobile: square
     display: block;
-    height: auto;
     object-fit: cover; // fill the box, crop instead of stretch
-    width: 100%;
 
     @media (min-width: $breakpoint-tablet) {
       aspect-ratio: 16 / 9; // tablet & desktop: wide

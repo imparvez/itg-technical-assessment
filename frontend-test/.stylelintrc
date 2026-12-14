@@ -12,9 +12,12 @@
             "rules"
         ],
         "order/properties-order": [
-            "width",
-            "height"
+            ["width", "height"],
+            { "unspecified": "bottomAlphabetical" }
         ],
-        "order/properties-alphabetical-order": true
+        "declaration-property-value-blacklist": null,
+        "declaration-property-value-disallowed-list": {
+            "/^border/": ["none"]
+        }
     }
 }

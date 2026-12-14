@@ -2,7 +2,7 @@ Frontend Technical Test for [TeamITG](https://teamitg.com/)
 
 ## System requirements
 You’ll want to ensure you have the following already installed on your local machine before getting started with the test:
-* **Node 12+:** The current LTS (long-term support) release. We like to use a [Node Version Manager like NVM](https://github.com/nvm-sh/nvm).
+* **Node 16:** The current LTS (long-term support) release. We like to use a [Node Version Manager like NVM](https://github.com/nvm-sh/nvm).
 * **NPM 6+ or Yarn:** Both of these package managers have ups and downs, choose whichever you prefer. Follow the installation instructions for Yarn or NPM to make sure you're using the latest version.
 
 ## Setup Instructions

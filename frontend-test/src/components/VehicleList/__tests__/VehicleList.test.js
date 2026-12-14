@@ -54,4 +54,12 @@ describe('<VehicleList /> Tests', () => {
     expect(getByText('From £40,000')).toBeTruthy();
     expect(getByAltText('Jaguar F-PACE')).toBeTruthy();
   });
+
+  it('Should show a message when there are no vehicles', () => {
+    useData.mockReturnValue([false, null, []]);
+    const { getByText, container } = render(<VehicleList />);
+
+    expect(getByText('No vehicles are available at the moment.')).toBeTruthy();
+    expect(container.querySelector('ul')).toBeNull();
+  });
 });

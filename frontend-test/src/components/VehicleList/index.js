@@ -15,11 +15,19 @@ export default function VehicleList() {
       return <div data-testid="error" role="alert">{error}</div>;
     }
 
+    if (!vehicles.length) {
+      return <p data-testid="results">No vehicles are available at the moment.</p>;
+    }
+
     return (
       <div data-testid="results">
         <ul className="vehicle-list">
-          {vehicles.map((vehicle) => (
-            <li key={vehicle.id} className="vehicle-list__item">
+          {vehicles.map((vehicle, index) => (
+            <li
+              key={vehicle.id}
+              className="vehicle-list__item"
+              style={{ '--index': index }}
+            >
               <VehicleCard vehicle={vehicle} />
             </li>
           ))}

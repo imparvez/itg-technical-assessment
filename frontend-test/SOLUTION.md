@@ -18,7 +18,7 @@
 -  Column dividers are on .vehicle-list__item, not the card. The list owns the layout, and the li elements are siblings, so :nth-child works. They're reset per breakpoint (every 2nd on tablet, every 4th on desktop).
 - Mobile image: the card stretches its grid items, so the image fills the full row height as in the design. aspect-ratio: 1 / 1 keeps it at least square, and object-fit: cover crops it when a long description makes the row taller.
 - Heading alignment: align-content: start on the card stops spare row height from being shared out across the image and content rows.
-- Interactions: a staggered fade-in using the --index custom property, and the hover state from the tablet design: a 40% black overlay on the image, measured from the design's pixels. The overlay only applies on (hover: hover) devices. The fade-in and the overlay's transition are switched off for prefers-reduced-motion.
+- Interactions: a staggered fade-in using the --index custom property, and the hover state from the tablet design: a 40% black overlay on the image, measured from the design's pixels. Hover is treated as a device capability, not a breakpoint: the overlay applies at every width on (hover: hover) devices and never on touch devices, so a tap can't leave a card stuck darkened. Only the tablet design shows a hover state, so I kept it the same at every width; limiting it to tablet and up would be a one-line media query change. The fade-in and the overlay's transition are switched off for prefers-reduced-motion.
 - Breakpoints: src/constants/breakpoints.js holds the value used in <picture>, kept in sync with _variables.scss. The comment in both files explains why.
 - Empty state: a message is shown when no vehicles are available.
 
